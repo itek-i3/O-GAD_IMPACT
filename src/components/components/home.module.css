@@ -1,0 +1,170 @@
+/* Home page only. */
+
+/* ── Text: six sizes, used everywhere ── */
+.display {
+  font-size: clamp(2.125rem, 3.8vw, 3.375rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.title {
+  max-width: 32ch;
+  font-size: clamp(1.8125rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  text-wrap: balance;
+}
+/* The half of the heading that carries the promise */
+.title em { color: #306cec; font-style: normal; }
+.titleDark em { color: #8fb1f6; }
+.sub { font-size: 1.25rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+.lead { font-size: clamp(1.0625rem, 1.35vw, 1.1875rem); line-height: 1.6; text-wrap: pretty; }
+.text { font-size: 1.0625rem; line-height: 1.55; text-wrap: pretty; }
+.small { font-size: 0.9375rem; line-height: 1.5; }
+
+/* ── Hero photo: fades out towards the words, so it has no visible edge ── */
+.heroFade { mask: linear-gradient(to top, transparent 2%, #000 45%) no-repeat; }
+@media (min-width: 1024px) {
+  .heroFade {
+    mask: linear-gradient(to right, transparent 36%, rgb(0 0 0 / 0.25) 51%, #000 70%) no-repeat;
+  }
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  background: #306cec;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, transform 0.15s;
+}
+.btn:hover { background: #0b1020; }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.btn:focus-visible { outline: 3px solid #8fb1f6; outline-offset: 3px; }
+
+.onDark:hover { background: #fff; color: #0b1020; }
+
+/* ── The one card ── */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  --pad: clamp(1.125rem, 4vw, 1.5rem);
+  padding: var(--pad);
+  border: 1px solid #d6e2fb;
+  border-radius: 16px;
+  background: #fff;
+  color: #0b1020;
+  transition: border-color 0.2s, transform 0.25s ease-out;
+}
+.card:hover { border-color: #306cec; }
+.cardIcon { width: 24px; height: 24px; margin-bottom: 1.1rem; color: #306cec; }
+.cardArt {
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 1.25rem;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+}
+.plan path { fill: #fff; fill-opacity: 0; transition: fill-opacity 0.5s; }
+.card:hover .plan path { fill-opacity: 0.85; }
+.cardLink::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+.cardLink:focus-visible { outline: none; }
+.cardLink:focus-visible::after { outline: 3px solid #306cec; outline-offset: -3px; }
+
+/* ── Form ── */
+.field { display: block; font-size: 0.9375rem; font-weight: 500; }
+.field input,
+.field select {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 0.35rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #8a94a6;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b1020;
+  font-size: 1rem;
+}
+.field input:focus,
+.field select:focus { border-color: #306cec; outline: 3px solid rgb(48 108 236 / 0.3); }
+
+/* ── The town ── */
+.asset { display: block; width: 100%; border-radius: 12px; cursor: pointer; }
+.asset:focus-visible { outline: 3px solid #8fb1f6; outline-offset: 2px; }
+.lit { transition: opacity 0.35s; }
+.asset[aria-pressed='false'] .lit { opacity: 0; }
+.assetName {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  transition: color 0.2s;
+}
+.asset[aria-pressed='false'] .assetName { color: #9fb0d3; }
+.asset:hover .assetName { text-decoration: underline; text-underline-offset: 5px; }
+
+/* reveal.tsx marks elements below the screen with data-wait, then swaps it for
+   data-seen once they are scrolled to, so every entrance plays in full. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Feedback */
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .card:has(.cardLink):hover { transform: translateY(-4px); }
+  .cardIcon { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .card:has(.cardLink):hover .cardIcon { transform: scale(1.15); }
+
+  /* The page opens: photo settles, then the words */
+  .heroPhoto { animation: settle 2s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .heroCopy > * { animation: arrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .heroCopy > :nth-child(1) { animation-delay: 0.15s; }
+  .heroCopy > :nth-child(2) { animation-delay: 0.25s; }
+  .heroCopy > :nth-child(3) { animation-delay: 0.4s; }
+  .heroCopy > :nth-child(4) { animation-delay: 0.55s; }
+
+  /* Sections */
+  :is(.title, .card, .reveal)[data-wait] { opacity: 0; }
+  :is(.title, .card, .reveal)[data-seen] {
+    animation: arrive 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards;
+  }
+  .photo[data-seen] img { animation: zoom-out 1.4s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards; }
+
+  /* The five phases join up in order: number, words, then the line to the next */
+  .phase { --t: var(--d, 0s); }
+  @media (min-width: 1024px) { .phase { --t: calc(var(--i) * 0.22s); } }
+  .phase[data-wait] { opacity: 0; }
+  .phase[data-seen] .phaseDot { animation: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--t) backwards; }
+  .phase[data-seen] :is(h3, p) { animation: arrive 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--t) + 0.08s) backwards; }
+  .phaseLine { transform-origin: top left; }
+  .phase[data-seen] .phaseLine { animation: draw-down 0.5s ease-out calc(var(--t) + 0.15s) backwards; }
+  @media (min-width: 1024px) {
+    .phase[data-seen] .phaseLine { animation-name: draw-across; }
+  }
+
+  /* The farm: water runs through the pipe, and the crops come up in order */
+  .flow { animation: flow 1.6s linear infinite; }
+  .crop { transform-box: fill-box; transform-origin: bottom; }
+  .card[data-wait] .crop { transform: scaleY(0); }
+  .card[data-seen] .crop { animation: grow 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(0.4s + var(--i) * 0.14s) backwards; }
+
+  /* The town's lights come on one after another */
+  .asset[data-wait] .lit { opacity: 0; }
+  .asset[data-seen] .lit { animation: switch-on 0.6s ease-out calc(0.2s + var(--i) * 0.16s) backwards; }
+}
+@keyframes switch-on { from { opacity: 0; } 35% { opacity: 0.75; } 50% { opacity: 0.35; } }
+@keyframes flow { to { stroke-dashoffset: -24; } }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes settle { from { opacity: 0; transform: scale(1.08); } }
+@keyframes zoom-out { from { transform: scale(1.1); } }
+@keyframes arrive { from { opacity: 0; translate: 0 24px; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.5); } }
+@keyframes draw-down { from { transform: scaleY(0); } }
+@keyframes draw-across { from { transform: scaleX(0); } }
