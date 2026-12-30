@@ -1,134 +1,48 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { FaFacebookF, FaTwitter, FaLinkedinIn, FaInstagram } from 'react-icons/fa';
+import ToigLogo from '@/components/site/ToigLogo';
+import { agencies } from '@/data/agencies';
 
-const Footer = () => {
-    return (
-        <footer className="bg-gray-950 text-white pt-16 pb-8">
-            <div className="max-w-7xl mx-auto px-6 md:px-12">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-12 pb-12 border-b border-white/[0.07]">
+const site = [
+  { label: 'About us', href: '/#about' },
+  { label: 'How we choose projects', href: '/projects#approach' },
+  { label: 'Community infrastructure', href: '/infrastructure/community' },
+  { label: 'Data infrastructure', href: '/infrastructure/data' },
+  { label: 'Projects', href: '/projects' },
+  { label: 'Directors', href: '/members' },
+  { label: 'Work with us', href: '/work-with-us' },
+];
 
-                    {/* Brand */}
-                    <div className="space-y-5 md:col-span-1">
-                        <div className="flex items-center gap-2.5">
-                            <Image
-                                src="/images/toig-logo.png"
-                                alt="O'Gad Impact Group"
-                                width={32}
-                                height={32}
-                                className="w-8 h-8 rounded-lg flex-shrink-0"
-                                unoptimized
-                            />
-                            <span className="text-[13px] font-bold text-white" style={{ fontFamily: 'League Spartan, sans-serif' }}>
-                                THE O'GAD <span className="font-light opacity-70">IMPACT GROUP</span>
-                            </span>
-                        </div>
-                        <p className="text-gray-400 text-sm leading-relaxed" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                            A business infrastructure company building the systems, capabilities, and platforms that enable African businesses to start, operate, scale, and compete globally.
-                        </p>
-                        <div className="flex gap-2">
-                            {[
-                                { Icon: FaFacebookF, href: '#' },
-                                { Icon: FaTwitter, href: '#' },
-                                { Icon: FaLinkedinIn, href: '#' },
-                                { Icon: FaInstagram, href: '#' },
-                            ].map(({ Icon, href }, idx) => (
-                                <Link
-                                    key={idx}
-                                    href={href}
-                                    className="w-8 h-8 border border-white/[0.1] rounded-lg flex items-center justify-center text-gray-500 hover:text-white hover:border-white/30 transition-all"
-                                >
-                                    <Icon size={12} />
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
+const linkClass = 'inline-block py-1.5 hover:text-white hover:underline hover:underline-offset-4';
 
-                    {/* Agencies */}
-                    <div>
-                        <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-white/50 mb-5" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                            Our Agencies
-                        </h3>
-                        <ul className="space-y-3">
-                            {[
-                                { label: 'I3 Plus', href: '/agencies/i3-plus-marketing' },
-                                { label: 'I3X Africa', href: '/agencies/i3x-events' },
-                                { label: 'I3 Launchpad', href: '/agencies/i3-launchpad' },
-                                { label: 'iTek', href: '/agencies/itek' },
-                                { label: 'I3 Studios', href: '/agencies/i3-studios' },
-                                { label: 'Impact360', href: '/agencies/impact360' },
-                            ].map((item, idx) => (
-                                <li key={idx}>
-                                    <Link href={item.href} className="text-sm text-gray-400 hover:text-white transition-colors" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Company */}
-                    <div>
-                        <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-white/50 mb-5" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                            Company
-                        </h3>
-                        <ul className="space-y-3">
-                            {[
-                                { label: 'About Us', href: '/#our-company' },
-                                { label: 'Our Programs', href: '/programs' },
-                                { label: 'Case Studies', href: '#' },
-                                { label: 'Blog', href: '#' },
-                                { label: 'Careers', href: '#' },
-                                { label: 'Contact', href: '/#get-in-touch' },
-                            ].map((item, idx) => (
-                                <li key={idx}>
-                                    <Link href={item.href} className="text-sm text-gray-400 hover:text-white transition-colors" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-
-                    {/* Legal */}
-                    <div>
-                        <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-white/50 mb-5" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                            Legal
-                        </h3>
-                        <ul className="space-y-3">
-                            {[
-                                { label: 'Privacy Policy', href: '#' },
-                                { label: 'Terms of Service', href: '#' },
-                                { label: 'Cookie Policy', href: '#' },
-                                { label: 'Disclaimer', href: '#' },
-                                { label: 'Refund Policy', href: '#' },
-                            ].map((item, idx) => (
-                                <li key={idx}>
-                                    <Link href={item.href} className="text-sm text-gray-400 hover:text-white transition-colors" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                                        {item.label}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-
-                {/* Bottom bar */}
-                <div className="pt-6 flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p className="text-[11px] text-gray-600 uppercase tracking-widest" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                        © {new Date().getFullYear()} The O'GAD Impact Group. All rights reserved.
-                    </p>
-                    <div className="flex items-center gap-6">
-                        {['Privacy', 'Terms', 'Sitemap'].map((item, idx) => (
-                            <Link key={idx} href="#" className="text-[11px] text-gray-600 hover:text-white uppercase tracking-widest transition-colors" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                                {item}
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
-};
-
-export default Footer;
+export default function Footer() {
+  return (
+    <footer id='contact' className='overflow-clip bg-black text-[15px] text-on-dark'>
+      <div className='wrap grid gap-10 pb-12 pt-16 sm:grid-cols-2 lg:grid-cols-4'>
+        <div>
+          <ToigLogo variant='flare' alt='TOIG' className='w-[150px]' />
+          <p className='relative mt-6 max-w-[30ch] leading-relaxed'>The O’Gad Impact Group. Building the infrastructure African businesses run on.</p>
+          <p className='mt-3 font-bold text-white'>Rethink it.</p>
+        </div>
+        <nav aria-label='Site'>
+          <h2 className='mb-3 font-bold text-white'>Site</h2>
+          <ul>{site.map((l) => <li key={l.href}><Link href={l.href} className={linkClass}>{l.label}</Link></li>)}</ul>
+        </nav>
+        <nav aria-label='Agencies'>
+          <h2 className='mb-3 font-bold text-white'>Agencies</h2>
+          <ul>{agencies.map((a) => <li key={a.slug}><Link href={`/agencies/${a.slug}`} className={linkClass}>{a.name}</Link></li>)}</ul>
+        </nav>
+        <div>
+          <h2 className='mb-3 font-bold text-white'>Contact us</h2>
+          <address className='flex flex-col items-start not-italic'>
+            <span className='py-1.5'>Nakuru, Kenya</span>
+            <a href='mailto:ogadimpactgroup@gmail.com' className={linkClass}>ogadimpactgroup@gmail.com</a>
+            <a href='tel:+254113569079' className={linkClass}>+254 113 569 079</a>
+          </address>
+        </div>
+      </div>
+      <div className='wrap'>
+        <p className='border-t border-white/20 pb-8 pt-6 text-[13px] text-on-dark'>© {new Date().getFullYear()} The O’Gad Impact Group. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}

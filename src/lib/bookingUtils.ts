@@ -16,7 +16,7 @@ export function getStatusColor(status: string): string {
 // (including legacy pre-restructure values like 'business-strategy')
 // falls back to a generic title-cased split.
 const SERVICE_LABELS: Record<string, string> = {
-    'i3-plus-marketing': 'I3 Plus',
+    'i3-plus-marketing': 'I3 Plus', // legacy slug — I3 Plus joined I3 Studios, keep so old bookings still display correctly
     'i-plus-marketing': 'I3 Plus', // legacy slug from before the I3+ rename — keep so old bookings still display correctly
     'i3x-events': 'I3X Africa',
     'i3-launchpad': 'I3 Launchpad',

@@ -28,8 +28,8 @@ export default function Login() {
             if (signInError) throw signInError;
             const isAdmin = data.user ? await checkIsAdmin(data.user.id) : false;
             router.push(isAdmin ? '/admin/dashboard' : '/');
-        } catch (err: any) {
-            setError(err.message || 'Invalid login credentials.');
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Invalid login credentials.');
         } finally {
             setIsLoading(false);
         }
@@ -40,7 +40,7 @@ export default function Login() {
             {/* Left panel — brand */}
             <div
                 className="hidden lg:flex lg:w-[45%] flex-col justify-between p-12 relative overflow-hidden"
-                style={{ backgroundColor: '#030712' }}
+                style={{ backgroundColor: '#000' }}
             >
                 {/* Subtle grid pattern */}
                 <div className="absolute inset-0 opacity-[0.03]" style={{
@@ -57,30 +57,30 @@ export default function Login() {
                             <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                         </svg>
                     </div>
-                    <span className="text-[14px] font-bold text-white" style={{ fontFamily: 'League Spartan, sans-serif' }}>
-                        THE O'GAD <span className="font-light opacity-70">IMPACT GROUP</span>
+                    <span className="text-[14px] font-bold text-white">
+                        THE O’GAD <span className="font-light opacity-70">IMPACT GROUP</span>
                     </span>
                 </Link>
 
                 {/* Mid content */}
                 <div className="relative z-10">
-                    <p className="text-[11px] font-bold tracking-[0.25em] uppercase mb-6" style={{ color: '#306CEC', fontFamily: 'DM Sans, sans-serif' }}>
+                    <p className="text-[11px] font-bold tracking-[0.25em] uppercase mb-6" style={{ color: '#fff' }}>
                         Admin Portal
                     </p>
-                    <h2 className="font-bold text-white leading-[1.1] mb-6" style={{ fontFamily: 'League Spartan, sans-serif', fontSize: 'clamp(2rem, 3.5vw, 3rem)' }}>
+                    <h2 className="font-bold text-white leading-[1.1] mb-6" style={{ fontSize: 'clamp(2rem, 3.5vw, 3rem)' }}>
                         Manage every booking request in one place.
                     </h2>
-                    <p className="text-gray-400 leading-relaxed text-[15px]" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                    <p className="text-gray-400 leading-relaxed text-[15px]">
                         Sign in to review incoming consultations and keep the team aligned across every agency.
                     </p>
                 </div>
 
                 {/* Bottom quote */}
                 <div className="relative z-10 border-l-2 pl-5" style={{ borderColor: '#306CEC' }}>
-                    <p className="text-white/60 text-sm italic leading-relaxed" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                        "Our work goes beyond advisory. We design, build, and implement."
+                    <p className="text-white/60 text-sm italic leading-relaxed">
+                        “Our work goes beyond advisory. We design, build, and implement.”
                     </p>
-                    <p className="text-white/30 text-xs mt-2" style={{ fontFamily: 'DM Sans, sans-serif' }}>The O'GAD Impact Group</p>
+                    <p className="text-white/70 text-xs mt-2">The O’GAD Impact Group</p>
                 </div>
             </div>
 
@@ -94,27 +94,27 @@ export default function Login() {
                                 <path d="M13 10V3L4 14h7v7l9-11h-7z" />
                             </svg>
                         </div>
-                        <span className="text-[13px] font-bold text-gray-900" style={{ fontFamily: 'League Spartan, sans-serif' }}>
-                            THE O'GAD IMPACT GROUP
+                        <span className="text-[13px] font-bold text-gray-900">
+                            THE O’GAD IMPACT GROUP
                         </span>
                     </Link>
 
-                    <h1 className="text-3xl font-bold text-gray-900 mb-2" style={{ fontFamily: 'League Spartan, sans-serif' }}>
+                    <h1 className="text-3xl font-bold text-gray-900 mb-2">
                         Welcome back
                     </h1>
-                    <p className="text-sm text-gray-500 mb-8" style={{ fontFamily: 'DM Sans, sans-serif' }}>
-                        Admin sign-in for The O'GAD Impact Group.
+                    <p className="text-sm text-gray-500 mb-8">
+                        Admin sign-in for The O’GAD Impact Group.
                     </p>
 
                     {error && (
-                        <div className="mb-6 px-4 py-3 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                        <div className="mb-6 px-4 py-3 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm">
                             {error}
                         </div>
                     )}
 
                     <form onSubmit={handleLogin} className="space-y-5">
                         <div>
-                            <label className="block text-sm font-semibold text-gray-700 mb-1.5" style={{ fontFamily: 'DM Sans, sans-serif' }}>
+                            <label className="block text-sm font-semibold text-gray-700 mb-1.5">
                                 Email address
                             </label>
                             <input
@@ -125,14 +125,14 @@ export default function Login() {
                                 onChange={handleChange}
                                 placeholder="jane@company.com"
                                 className="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:border-[#306CEC] focus:ring-2 focus:ring-[#306CEC]/10 transition-all"
-                                style={{ fontFamily: 'DM Sans, sans-serif' }}
+                               
                             />
                         </div>
 
                         <div>
                             <div className="flex items-center justify-between mb-1.5">
-                                <label className="text-sm font-semibold text-gray-700" style={{ fontFamily: 'DM Sans, sans-serif' }}>Password</label>
-                                <a href="#" className="text-xs font-medium transition-colors" style={{ color: '#306CEC', fontFamily: 'DM Sans, sans-serif' }}>
+                                <label className="text-sm font-semibold text-gray-700">Password</label>
+                                <a href="#" className="text-xs font-medium transition-colors" style={{ color: 'var(--color-accent)' }}>
                                     Forgot password?
                                 </a>
                             </div>
@@ -144,7 +144,7 @@ export default function Login() {
                                 onChange={handleChange}
                                 placeholder="••••••••"
                                 className="w-full px-4 py-3 rounded-xl border border-gray-200 text-gray-900 text-sm placeholder-gray-400 focus:outline-none focus:border-[#306CEC] focus:ring-2 focus:ring-[#306CEC]/10 transition-all"
-                                style={{ fontFamily: 'DM Sans, sans-serif' }}
+                               
                             />
                         </div>
 
@@ -152,7 +152,7 @@ export default function Login() {
                             type="submit"
                             disabled={isLoading}
                             className="w-full py-3 rounded-xl text-white text-sm font-semibold transition-all hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed"
-                            style={{ backgroundColor: '#306CEC', fontFamily: 'DM Sans, sans-serif' }}
+                            style={{ backgroundColor: '#306CEC' }}
                         >
                             {isLoading ? 'Signing in…' : 'Sign in'}
                         </button>

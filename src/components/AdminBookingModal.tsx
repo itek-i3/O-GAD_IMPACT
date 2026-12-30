@@ -241,7 +241,7 @@ export default function AdminBookingModal({ isOpen, onClose, booking, onSave }: 
                             <button
                                 onClick={handleSave}
                                 disabled={isSubmitting}
-                                className="flex-1 py-2.5 px-4 bg-[#306CEC] rounded-lg text-white font-medium hover:bg-blue-700 transition-colors shadow-sm disabled:opacity-70 flex justify-center items-center"
+                                className="flex-1 py-2.5 px-4 bg-[#306CEC] rounded-lg text-white font-medium hover:bg-black transition-colors shadow-sm disabled:opacity-70 flex justify-center items-center"
                             >
                                 {isSubmitting ? (
                                     <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>

@@ -69,26 +69,26 @@ export default function AdminDashboard() {
 
     return (
         <div className="min-h-screen bg-gray-50/50 font-body pb-20">
-            {/* Premium Animated Header */}
+            {/* Header */}
             <div className="relative w-full h-[320px] overflow-hidden">
                 <Image
-                    src="/images/hero_images/business-hero (2).jpg"
+                    src="/field/sugarcane-field.jpg"
                     alt="Admin Portal Banner"
                     fill
-                    className="object-cover w-full h-full animate-zoomIn"
+                    className="object-cover w-full h-full"
                     priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-blue-900/40"></div>
 
                 <div className="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center">
-                    <div className="space-y-4 animate-fadeIn">
-                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wider text-blue-200 bg-blue-900/30 border border-blue-400/20 uppercase animate-slideInLeft">
+                    <div className="space-y-4">
+                        <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wider text-blue-200 bg-blue-900/30 border border-blue-400/20 uppercase">
                             Executive Portal
                         </span>
-                        <h1 className="text-4xl md:text-5xl font-bold text-white font-heading animate-slideInLeft" style={{ animationDelay: '0.1s', opacity: 0, animation: 'slideInLeft 0.8s ease-out 0.1s forwards' }}>
+                        <h1 className="text-4xl md:text-5xl font-bold text-white font-heading">
                             Command Center
                         </h1>
-                        <p className="text-lg text-gray-300 max-w-2xl animate-slideInLeft" style={{ animationDelay: '0.2s', opacity: 0, animation: 'slideInLeft 0.8s ease-out 0.2s forwards' }}>
+                        <p className="text-lg text-gray-300 max-w-2xl">
                             Review bookings, schedule meetings, and manage the client pipeline with precision.
                         </p>
                     </div>
@@ -98,7 +98,7 @@ export default function AdminDashboard() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 relative z-10">
 
                 {/* Glassmorphic Stat Cards */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 animate-slideInUp" style={{ animationDelay: '0.3s', opacity: 0, animation: 'slideInUp 0.8s ease-out 0.3s forwards' }}>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
                     <div className="bg-white/80 backdrop-blur-md rounded-xl shadow-lg border border-white/40 p-5 transform transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
                         <div className="flex items-center justify-between">
                             <div>
@@ -136,7 +136,7 @@ export default function AdminDashboard() {
                     </div>
                 </div>
 
-                <div className="animate-slideInUp" style={{ animationDelay: '0.4s', opacity: 0, animation: 'slideInUp 0.8s ease-out 0.4s forwards' }}>
+                <div className="animate-slideInUp">
                         <div className="bg-white rounded-2xl shadow-xl shadow-gray-200/50 border border-gray-100 overflow-hidden mb-8">
                             <div className="px-6 py-5 border-b border-gray-100 bg-white/50 backdrop-blur-sm flex justify-between items-center">
                                 <h2 className="text-lg font-bold text-gray-900 font-heading">Recent Requests</h2>
@@ -171,7 +171,7 @@ export default function AdminDashboard() {
                                                 <tr
                                                     key={request.id}
                                                     onClick={() => handleRowClick(request)}
-                                                    className="hover:bg-blue-50/50 cursor-pointer transition-all duration-200 group animate-fadeIn"
+                                                    className="hover:bg-blue-50/50 cursor-pointer transition-all duration-200 group"
                                                     style={{ animationDelay: `${0.1 * idx}s` }}
                                                 >
                                                     <td className="px-6 py-4 whitespace-nowrap">
